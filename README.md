@@ -37,13 +37,21 @@ Actualmente, cuento con la malla curricular de Ingeniería en Informática de IN
 |---|---|
 | Currículum digital | Presentación estructurada de mi perfil profesional. |
 | CV descargable | Currículum actualizado en formato PDF. |
-| Portafolio | Selección de proyectos tecnológicos con enlaces a sus repositorios. |
+| Portafolio | Seis proyectos técnicos con enlaces a sus repositorios. |
 | Certificaciones | Diez credenciales académicas y complementarias. |
 | Formación académica | Ocho semestres y 47 asignaturas aprobadas. |
 | Malla interactiva | Exploración de asignaturas organizadas por semestre. |
 | Diseño responsive | Adaptación a computadores, tablets y dispositivos móviles. |
 | Temas visuales | Modo claro y oscuro. |
 | Contacto | Acceso directo a mis canales profesionales. |
+
+## Proyectos incorporados
+
+| Proyecto | Descripción | Demo |
+|---|---|---|
+| [MikuSnake](https://github.com/YuukiS3rl14/MikuSnake) | Adaptación web de Snake desde Excel y VBA, con controles táctiles y récord local. | [Jugar](https://yuukis3rl14.github.io/MikuSnake/index.html) |
+| [BarberBook](https://github.com/YuukiS3rl14/BarberBook) | Aplicación de escritorio para gestionar reservas de barbería con Python, Tkinter y JSON. | |
+| [Experiencias Maravillosas](https://github.com/YuukiS3rl14/Experiencias-Maravillosas) | Catálogo de enoturismo chileno con fichas, filtros y mapa interactivo. | [Ver sitio](https://yuukis3rl14.github.io/Experiencias-Maravillosas/) |
 
 ## 🛠️ Tecnologías utilizadas
 
