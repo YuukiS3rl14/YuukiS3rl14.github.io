@@ -1,5 +1,6 @@
-
 # 💻 Manuel Valenzuela | Hub Profesional
+
+**[Visitar mi portafolio en GitHub Pages](https://yuukis3rl14.github.io/)**
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -11,15 +12,35 @@
 ![Theme](https://img.shields.io/badge/Tema-Claro%20%2F%20Oscuro-203034)
 ![Last Commit](https://img.shields.io/github/last-commit/YuukiS3rl14/YuukiS3rl14.github.io)
 
-[![Visitar portafolio](https://img.shields.io/badge/VISITAR_PORTAFOLIO-087B7C?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yuukis3rl14.github.io/)
+## Sobre mí
 
-## 📌 Descripción
+Soy **Manuel Alejandro Valenzuela Faúndez**, de Puente Alto, Santiago de Chile. Completé los ocho semestres de Ingeniería en Informática en INACAP y estoy buscando una práctica profesional en TI. Me interesa el desarrollo Full Stack y la integración de interfaces, servicios y datos en aplicaciones que resuelvan necesidades concretas.
 
-Hub profesional y portafolio personal de **Manuel Alejandro Valenzuela Faúndez**, desarrollado para centralizar mi información académica, experiencia laboral, competencias técnicas, certificaciones y proyectos tecnológicos.
+He desarrollado aplicaciones web, juegos para navegador y una aplicación de escritorio para gestionar reservas. Mi experiencia en logística y control de inventario me permitió fortalecer la organización, la atención al detalle y la responsabilidad en el trabajo diario.
 
-Este sitio funciona como una extensión interactiva de mi currículum vitae, facilitando el acceso a mi perfil profesional y a las evidencias de mis conocimientos en el área de Tecnologías de la Información.
+## Habilidades
 
-Actualmente, cuento con la malla curricular de Ingeniería en Informática de INACAP completada y me encuentro en búsqueda de una práctica profesional en el sector TI.
+- **Desarrollo web adaptable.** Implemento interfaces para escritorio y móvil con filtros, controles táctiles y guardado de preferencias en el navegador.
+- **Backend e integración.** Trabajo con rutas, lógica de negocio y datos en aplicaciones Django. He implementado flujos de catálogo, carrito y pedidos, e integrado mapas interactivos en un catálogo web.
+- **Aplicaciones de escritorio.** Desarrollo interfaces en Tkinter, organizo datos en JSON e implemento reglas de negocio como la validación de horarios y de reservas superpuestas.
+- **Automatización y control de versiones.** Uso Git y GitHub para gestionar código y GitHub Pages para publicar sitios. En una práctica académica utilicé Jenkins, Docker y Bandit para automatizar el análisis estático de código Python.
+
+## Lenguajes y tecnologías
+
+| Área | Lenguajes y herramientas | Aplicación |
+|---|---|---|
+| Frontend | JavaScript, HTML, CSS, Web Storage | Interfaces adaptables y juegos para navegador. [MikuSnake](https://github.com/YuukiS3rl14/MikuSnake), [Super Miku](https://github.com/YuukiS3rl14/SuperMiku_V2) |
+| Backend y bases de datos | Python, Django, SQL, PostgreSQL | Catálogo, pedidos y gestión de datos. [HardWareHouse](https://github.com/YuukiS3rl14/Proyecto-HardWareHouse) |
+| Escritorio | Python, Tkinter, JSON, PyInstaller | Agenda y gestión local de reservas en Windows. [BarberBook](https://github.com/YuukiS3rl14/BarberBook) |
+| Integración de mapas | JavaScript, Google Maps JavaScript API | Catálogo de viñas con filtros y mapa interactivo. [Experiencias Maravillosas](https://github.com/YuukiS3rl14/Experiencias-Maravillosas) |
+| Prototipado | Excel, VBA | Primera versión de un juego que luego adapté para navegador. [MikuSnake](https://github.com/YuukiS3rl14/MikuSnake) |
+| Herramientas de desarrollo | Git, GitHub, GitHub Pages, VS Code, Jenkins, Docker, Bandit | Control de versiones, publicación web y automatización del análisis estático. [Práctica académica con Jenkins](https://github.com/YuukiS3rl14/Evaluacion-III---Seguridad-de-la-Informacion-Pratica-Jenkins) |
+
+Mi formación académica también abarca análisis de datos, inteligencia de negocios, Big Data, inteligencia artificial, fundamentos de Azure, redes y seguridad de la información.
+
+## Sobre este portafolio
+
+Este sitio reúne mi currículum descargable, proyectos, formación, certificaciones y canales de contacto.
 
 ## 🎯 Objetivos
 
@@ -53,7 +74,7 @@ Actualmente, cuento con la malla curricular de Ingeniería en Informática de IN
 | [BarberBook](https://github.com/YuukiS3rl14/BarberBook) | Aplicación de escritorio para gestionar reservas de barbería con Python, Tkinter y JSON. | |
 | [Experiencias Maravillosas](https://github.com/YuukiS3rl14/Experiencias-Maravillosas) | Catálogo de enoturismo chileno con fichas, filtros y mapa interactivo. | [Ver sitio](https://yuukis3rl14.github.io/Experiencias-Maravillosas/) |
 
-## 🛠️ Tecnologías utilizadas
+## 🛠️ Tecnologías de este portafolio
 
 | Tecnología | Aplicación |
 |---|---|
