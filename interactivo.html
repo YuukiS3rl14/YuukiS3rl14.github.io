@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111319">
+  <meta name="description" content="Explora los proyectos de Manuel Valenzuela, sus tecnologías y una demostración de reservas basada en BarberBook.">
+  <title>Manuel Valenzuela · Portafolio interactivo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="experiencia.css">
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="interactivo.js" defer></script>
+</head>
+<body class="interactive">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="scroll-track" aria-hidden="true"><span></span></div>
+  <header class="site-bar container">
+    <a class="wordmark" href="index.html"><span aria-hidden="true">MV<span>.</span></span><span class="brand-name">Manuel Valenzuela</span></a>
+    <nav class="stage-nav" aria-label="Portafolio interactivo">
+      <a class="quiet-link" href="#proyectos">Proyectos</a>
+      <a class="quiet-link" href="#laboratorio">Demo de reservas</a>
+      <a class="quiet-link" href="estandar.html">CV estándar <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="fx-control" id="fx-control" type="button" aria-pressed="false" hidden><span aria-hidden="true">✦</span> Efectos</button>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="stage-hero container" aria-labelledby="stage-title">
+      <div class="stage-copy">
+        <p class="eyebrow">Manuel Valenzuela · Portafolio interactivo</p>
+        <h1 id="stage-title">Desarrollo web y <em>aplicaciones.</em></h1>
+        <p>Desarrollo interfaces, integro servicios y trabajo con datos. Explora seis proyectos y prueba la lógica de reservas de BarberBook.</p>
+        <div class="hero-actions">
+          <a class="action action-primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↓</span></a>
+          <a class="action action-outline" href="assets/CV_Manuel_Valenzuela.pdf" download>Descargar CV <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="stage-art arcade-art" aria-hidden="true">
+        <div class="art-rays"></div>
+        <div class="art-orbit"></div>
+        <div class="art-marker"></div>
+        <img class="mascot" src="assets/mascota.png" width="1254" height="1254" alt="" fetchpriority="high">
+        <i class="speed-line speed-line-one"></i>
+        <i class="speed-line speed-line-two"></i>
+        <i class="speed-line speed-line-three"></i>
+      </div>
+    </section>
+
+    <section class="stage-section container" id="proyectos" aria-labelledby="projects-title">
+      <header class="section-heading" data-reveal>
+        <div><h2 id="projects-title">Mis proyectos<span>.</span></h2><p>Aplicaciones web, juegos de navegador y herramientas de escritorio.</p></div>
+        <a class="quiet-link" href="https://github.com/YuukiS3rl14?tab=repositories" target="_blank" rel="noopener noreferrer">Ver GitHub <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="project-tools" id="project-tools" hidden>
+        <div class="filters" role="group" aria-label="Filtrar proyectos">
+          <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="web" aria-pressed="false">Web</button>
+          <button type="button" data-filter="juegos" aria-pressed="false">Juegos</button>
+          <button type="button" data-filter="escritorio" aria-pressed="false">Escritorio</button>
+          <button type="button" data-filter="automatizacion" aria-pressed="false">Automatización</button>
+        </div>
+        <p class="project-count" id="project-count" role="status"></p>
+      </div>
+      <div class="stage-projects" id="project-grid">
+        <article class="stage-project" data-category="web">
+          <div class="project-art art-shop" aria-hidden="true"><span>⌘</span></div>
+          <div class="stage-project-body">
+            <p class="category">Comercio electrónico</p><h3>HardWareHouse</h3>
+            <p>Tienda de componentes de PC con catálogo, carrito, pedidos y validación de compatibilidad para armar un equipo.</p>
+            <ul class="tech" aria-label="Tecnologías"><li>Python</li><li>Django</li><li>PostgreSQL</li></ul>
+            <div class="card-actions"><a class="quiet-link" href="https://github.com/YuukiS3rl14/Proyecto-HardWareHouse" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de HardWareHouse">Repositorio ↗</a></div>
+          </div>
+        </article>
+        <article class="stage-project" data-category="escritorio">
+          <div class="project-art art-desk" aria-hidden="true"><span>◫</span></div>
+          <div class="stage-project-body">
+            <p class="category">Aplicación de escritorio</p><h3>BarberBook</h3>
+            <p>Agenda de barbería con roles de cliente y trabajador, almacenamiento local y validación de horarios superpuestos.</p>
+            <ul class="tech" aria-label="Tecnologías"><li>Python</li><li>Tkinter</li><li>JSON</li></ul>
+            <div class="card-actions">
+              <a class="quiet-link" href="https://github.com/YuukiS3rl14/BarberBook" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de BarberBook">Repositorio ↗</a>
+              <a class="quiet-link" href="#laboratorio">Probar lógica ↓</a>
+            </div>
+          </div>
+        </article>
+        <article class="stage-project" data-category="web">
+          <div class="project-art art-map" aria-hidden="true"><span>⌖</span></div>
+          <div class="stage-project-body">
+            <p class="category">Catálogo y mapas</p><h3>Experiencias Maravillosas</h3>
+            <p>Catálogo de enoturismo chileno con fichas, filtros y un mapa para explorar viñas del Maipo y Casablanca.</p>
+            <ul class="tech" aria-label="Tecnologías"><li>JavaScript</li><li>Google Maps API</li></ul>
+            <div class="card-actions">
+              <a class="quiet-link" href="https://github.com/YuukiS3rl14/Experiencias-Maravillosas" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Experiencias Maravillosas">Repositorio ↗</a>
+              <a class="quiet-link" href="https://yuukis3rl14.github.io/Experiencias-Maravillosas/" target="_blank" rel="noopener noreferrer" aria-label="Demo de Experiencias Maravillosas">Demo ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="stage-project" data-category="juegos">
+          <div class="project-art art-snake" aria-hidden="true"><span>∿</span></div>
+          <div class="stage-project-body">
+            <p class="category">Juego para navegador</p><h3>MikuSnake</h3>
+            <p>Adaptación de un juego creado en Excel y VBA. La versión web incorpora controles táctiles, récord local y ajustes de color y audio.</p>
+            <ul class="tech" aria-label="Tecnologías"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+            <div class="card-actions">
+              <a class="quiet-link" href="https://github.com/YuukiS3rl14/MikuSnake" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de MikuSnake">Repositorio ↗</a>
+              <a class="quiet-link" href="https://yuukis3rl14.github.io/MikuSnake/index.html" target="_blank" rel="noopener noreferrer" aria-label="Demo de MikuSnake">Jugar ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="stage-project" data-category="juegos">
+          <div class="project-art art-game" aria-hidden="true"><span>◇</span></div>
+          <div class="stage-project-body">
+            <p class="category">Plataformas y editor</p><h3>Super Miku</h3>
+            <p>Adaptación de un juego de plataformas 2D con 32 niveles, generación aleatoria y un editor de niveles que guarda en JSON.</p>
+            <ul class="tech" aria-label="Tecnologías"><li>JavaScript</li><li>HTML</li><li>JSON</li></ul>
+            <div class="card-actions">
+              <a class="quiet-link" href="https://github.com/YuukiS3rl14/SuperMiku_V2" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de Super Miku">Repositorio ↗</a>
+              <a class="quiet-link" href="https://yuukis3rl14.github.io/SuperMiku_V2/" target="_blank" rel="noopener noreferrer" aria-label="Demo de Super Miku">Jugar ↗</a>
+            </div>
+          </div>
+        </article>
+        <article class="stage-project" data-category="automatizacion">
+          <div class="project-art art-ci" aria-hidden="true"><span>⇄</span></div>
+          <div class="stage-project-body">
+            <p class="category">Práctica académica</p><h3>Automatización con Jenkins</h3>
+            <p>Pipeline que automatiza el análisis estático de código Python usando Jenkins, Docker y Bandit.</p>
+            <ul class="tech" aria-label="Tecnologías"><li>Jenkins</li><li>Docker</li><li>Bandit</li></ul>
+            <div class="card-actions"><a class="quiet-link" href="https://github.com/YuukiS3rl14/Evaluacion-III---Seguridad-de-la-Informacion-Pratica-Jenkins" target="_blank" rel="noopener noreferrer" aria-label="Repositorio de la práctica con Jenkins">Repositorio ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="stage-section container" id="laboratorio" aria-labelledby="lab-title">
+      <header class="section-heading" data-reveal>
+        <div><h2 id="lab-title">Prueba una reserva<span>.</span></h2><p>Una simulación de BarberBook con una cita de 10:30 a 11:00 que ya está ocupada.</p></div>
+      </header>
+      <noscript><p>La simulación requiere JavaScript. <a href="https://github.com/YuukiS3rl14/BarberBook">Ver el código de BarberBook.</a></p></noscript>
+      <div class="lab-panel" id="lab-panel" hidden>
+        <form id="booking-form">
+          <div class="booking-field">
+            <label for="service">Servicio</label>
+            <select id="service" name="service">
+              <option value="30">Corte de pelo · 30 min</option>
+              <option value="15">Barba · 15 min</option>
+              <option value="45">Corte y barba · 45 min</option>
+            </select>
+          </div>
+          <div class="booking-field">
+            <label for="slot">Hora de inicio</label>
+            <select id="slot" name="slot">
+              <option value="600">10:00</option>
+              <option value="615">10:15</option>
+              <option value="630">10:30</option>
+              <option value="645">10:45</option>
+              <option value="660">11:00</option>
+              <option value="675">11:15</option>
+              <option value="690">11:30</option>
+            </select>
+          </div>
+          <div class="lab-actions">
+            <button type="submit" class="action action-primary">Simular reserva <span aria-hidden="true">↗</span></button>
+            <button type="reset" class="action action-outline">Reiniciar</button>
+          </div>
+        </form>
+        <div class="booking-result">
+          <h3>Agenda de la demo</h3>
+          <ul class="schedule" id="schedule"></ul>
+          <p class="booking-status" id="booking-status" role="status">Elige un servicio y un horario.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage-section container contact-strip" aria-labelledby="about-title">
+      <div data-reveal>
+        <p class="eyebrow">Ingeniería en Informática · INACAP</p>
+        <h2 id="about-title">Conoce mi trayectoria<span>.</span></h2>
+        <p>Completé la malla de Ingeniería en Informática y busco una práctica profesional en TI.</p>
+        <div class="hero-actions">
+          <a class="action action-primary" href="estandar.html">Ver currículum estándar <span aria-hidden="true">↗</span></a>
+          <a class="action action-outline" href="mailto:yxds3rl14@gmail.com">Escríbeme <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <img src="assets/perfil-profesional.png" width="941" height="1042" alt="Manuel Valenzuela" loading="lazy">
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="quiet-link" href="index.html">Elegir otra versión <span aria-hidden="true">↗</span></a>
+    <div>
+      <a class="quiet-link" href="https://github.com/YuukiS3rl14" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="quiet-link" href="https://www.linkedin.com/in/manuel-alejandro-valenzuela-faundez-617617358/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
