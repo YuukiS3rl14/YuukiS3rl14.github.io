@@ -3,9 +3,18 @@
 
   const effectButton = document.getElementById('fx-control');
   const systemMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const hasAnimationLibrary = Boolean(window.gsap && window.ScrollTrigger);
+  const hoverPointer = window.matchMedia('(hover: hover)');
+  const ringsBackground = document.getElementById('rings-background');
+  const figureMount = document.getElementById('hairline-figure');
+  const figurePanel = figureMount.closest('figure');
+  const figureHint = document.getElementById('figure-hint');
+  const hasScrollEffects = Boolean(window.gsap && window.ScrollTrigger);
   let effectPreference = true;
   let animation;
+  let rings;
+  let drawing;
+  let ringsDependencies;
+  let generation = 0;
 
   try {
     effectPreference = localStorage.getItem('mv-effects') !== 'off';
@@ -13,15 +22,101 @@
     // Los efectos se pueden cambiar durante la visita sin almacenamiento.
   }
 
-  function updateEffects() {
-    animation?.revert();
-    animation = undefined;
-    const active = hasAnimationLibrary && !systemMotion.matches && effectPreference;
-    document.documentElement.dataset.motion = active ? 'on' : 'off';
-    effectButton.hidden = !hasAnimationLibrary || systemMotion.matches;
-    effectButton.setAttribute('aria-pressed', String(active));
-    if (!active) return;
+  function loadScript(path) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = path;
+      script.addEventListener('load', resolve, { once: true });
+      script.addEventListener('error', () => {
+        script.remove();
+        reject(new Error(path));
+      }, { once: true });
+      document.head.appendChild(script);
+    });
+  }
 
+  async function loadRings() {
+    if (!window.THREE) await loadScript('vendor/three.r134.min.js');
+    if (!window.VANTA?.RINGS) await loadScript('vendor/vanta.rings.min.js');
+  }
+
+  function stopRings() {
+    if (rings) {
+      const renderer = rings.renderer;
+      rings.destroy();
+      renderer?.dispose();
+      rings = undefined;
+    }
+
+    delete ringsBackground.dataset.active;
+    ringsBackground.style.removeProperty('background');
+  }
+
+  async function startRings(version) {
+    if (!window.WebGLRenderingContext) return;
+
+    try {
+      ringsDependencies ??= loadRings().catch((error) => {
+        ringsDependencies = undefined;
+        throw error;
+      });
+      await ringsDependencies;
+      if (version !== generation) return;
+
+      const effect = window.VANTA.RINGS({
+        el: ringsBackground,
+        backgroundColor: 0x091518,
+        backgroundAlpha: 0,
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        mouseEase: true,
+        scale: 1.25,
+        scaleMobile: 1.8
+      });
+      const canvas = effect.getCanvasElement();
+      if (!canvas?.isConnected) {
+        effect.renderer?.dispose();
+        if (window.VANTA.current === effect) window.VANTA.current = null;
+        ringsBackground.style.removeProperty('background');
+        return;
+      }
+
+      rings = effect;
+      ringsBackground.dataset.active = '';
+      canvas.addEventListener('webglcontextlost', stopRings, { once: true });
+    } catch {
+      // Se conserva el fondo CSS cuando no se puede iniciar WebGL.
+      if (version !== generation) return;
+      if (window.VANTA?.current?.el === ringsBackground) window.VANTA.current = null;
+      ringsBackground.replaceChildren();
+      ringsBackground.style.removeProperty('background');
+    }
+  }
+
+  function updateFigureHint() {
+    figureHint.hidden = !drawing || !hoverPointer.matches;
+  }
+
+  async function startHairline(version) {
+    try {
+      const { exploded } = await import('./vendor/hairline-0.5.1.mjs');
+      if (version !== generation) return;
+
+      drawing = exploded(figureMount, {
+        theme: 'dark',
+        intensity: .77,
+        play: true,
+        label: 'Ilustración isométrica de las capas de una aplicación web'
+      });
+      figurePanel.dataset.ready = '';
+      updateFigureHint();
+    } catch {
+      // La figura estática y las descripciones siguen visibles.
+    }
+  }
+
+  function startScrollEffects() {
     const { gsap, ScrollTrigger } = window;
     gsap.registerPlugin(ScrollTrigger);
     animation = gsap.context(() => {
@@ -54,6 +149,27 @@
     });
   }
 
+  function updateEffects() {
+    const version = ++generation;
+    animation?.revert();
+    animation = undefined;
+    stopRings();
+    drawing?.destroy();
+    drawing = undefined;
+    delete figurePanel.dataset.ready;
+    updateFigureHint();
+
+    const active = !systemMotion.matches && effectPreference;
+    document.documentElement.dataset.motion = active ? 'on' : 'off';
+    effectButton.hidden = systemMotion.matches;
+    effectButton.setAttribute('aria-pressed', String(active));
+    if (!active) return;
+
+    if (hasScrollEffects) startScrollEffects();
+    startRings(version);
+    startHairline(version);
+  }
+
   function animateFeedback(elements) {
     animation?.add(() => {
       window.gsap.fromTo(elements, { y: 7, opacity: .6 }, {
@@ -73,6 +189,7 @@
     updateEffects();
   });
   systemMotion.addEventListener('change', updateEffects);
+  hoverPointer.addEventListener('change', updateFigureHint);
 
   const projectTools = document.getElementById('project-tools');
   const projectCount = document.getElementById('project-count');
@@ -94,61 +211,5 @@
   for (const button of filters) {
     button.addEventListener('click', () => animateFeedback(filterProjects(button.dataset.filter)));
   }
-
-  const form = document.getElementById('booking-form');
-  const schedule = document.getElementById('schedule');
-  const status = document.getElementById('booking-status');
-  const busySlot = Object.freeze({ start: 630, end: 660, label: 'Ocupado' });
-  let bookings = [busySlot];
-
-  function timeLabel(minutes) {
-    const hours = String(Math.floor(minutes / 60)).padStart(2, '0');
-    return hours + ':' + String(minutes % 60).padStart(2, '0');
-  }
-
-  function rangeLabel(booking) {
-    return timeLabel(booking.start) + ' a ' + timeLabel(booking.end);
-  }
-
-  function renderSchedule() {
-    const rows = [...bookings].sort((a, b) => a.start - b.start).map((booking) => {
-      const row = document.createElement('li');
-      row.textContent = rangeLabel(booking) + ' · ' + booking.label;
-      row.classList.toggle('new-booking', booking !== busySlot);
-      return row;
-    });
-    schedule.replaceChildren(...rows);
-  }
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const start = Number(form.elements.slot.value);
-    const end = start + Number(form.elements.service.value);
-    const conflict = bookings.find((booking) => start < booking.end && end > booking.start);
-
-    if (conflict) {
-      status.dataset.state = 'error';
-      status.textContent = 'El horario se superpone con la cita de ' + rangeLabel(conflict) + '. Selecciona otra hora o servicio.';
-      return;
-    }
-
-    const booking = { start, end, label: 'Reserva simulada' };
-    bookings.push(booking);
-    renderSchedule();
-    status.dataset.state = 'success';
-    status.textContent = 'Reserva simulada de ' + rangeLabel(booking) + '.';
-    animateFeedback('.new-booking, #booking-status');
-  });
-
-  form.addEventListener('reset', () => {
-    bookings = [busySlot];
-    renderSchedule();
-    delete status.dataset.state;
-    status.textContent = 'Agenda reiniciada. Elige un servicio y un horario.';
-    animation?.add(() => window.ScrollTrigger.refresh());
-  });
-
-  renderSchedule();
-  document.getElementById('lab-panel').hidden = false;
   updateEffects();
 })();

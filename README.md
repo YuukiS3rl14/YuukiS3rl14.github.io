@@ -11,7 +11,7 @@ He trabajado en logística y control de inventario, donde fortalecí mi capacida
 ## Dos formas de explorar mi trabajo
 
 - **Currículum estándar.** Formación, experiencia laboral, certificaciones, malla académica y proyectos. [Ver currículum](https://yuukis3rl14.github.io/estandar.html)
-- **Portafolio interactivo.** Galería filtrable con animaciones al desplazarse y una simulación de reservas basada en BarberBook. Implementé la experiencia con JavaScript, GSAP y ScrollTrigger. [Explorar portafolio](https://yuukis3rl14.github.io/interactivo.html)
+- **Portafolio interactivo.** Galería filtrable, fondo de anillos reactivos y una figura isométrica que explica las capas de HardWareHouse. Implementé la experiencia con JavaScript, GSAP, ScrollTrigger, Vanta.js y Hairline. [Explorar portafolio](https://yuukis3rl14.github.io/interactivo.html)
 
 ## Proyectos
 
