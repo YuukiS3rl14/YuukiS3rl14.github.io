@@ -14,6 +14,7 @@
   let rings;
   let drawing;
   let ringsDependencies;
+  let hairlineDependency;
   let generation = 0;
 
   try {
@@ -100,10 +101,15 @@
 
   async function startHairline(version) {
     try {
-      const { exploded } = await import('./vendor/hairline-0.5.1.mjs');
+      // Un script clásico también se carga desde file:// al abrir index.html.
+      hairlineDependency ??= loadScript('vendor/hairline-exploded-0.5.1.js').catch((error) => {
+        hairlineDependency = undefined;
+        throw error;
+      });
+      await hairlineDependency;
       if (version !== generation) return;
 
-      drawing = exploded(figureMount, {
+      drawing = window.PortfolioHairline.exploded(figureMount, {
         theme: 'dark',
         intensity: .77,
         play: true,

@@ -7,13 +7,14 @@
   <meta name="description" content="Explora los proyectos de Manuel Valenzuela, sus tecnologías y cómo integra las capas de una aplicación web.">
   <title>Manuel Valenzuela · Portafolio interactivo</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="experiencia.css">
+  <link rel="stylesheet" href="experiencia.css?v=2">
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
-  <script src="interactivo.js" defer></script>
+  <script src="interactivo.js?v=2" defer></script>
 </head>
 <body class="interactive">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="rings-background" id="rings-background" aria-hidden="true"></div>
   <div class="scroll-track" aria-hidden="true"><span></span></div>
   <header class="site-bar container">
     <a class="wordmark" href="index.html"><span aria-hidden="true">MV<span>.</span></span><span class="brand-name">Manuel Valenzuela</span></a>
@@ -27,7 +28,6 @@
 
   <main id="contenido" tabindex="-1">
     <section class="stage-banner" aria-labelledby="stage-title">
-      <div class="rings-background" id="rings-background" aria-hidden="true"></div>
       <div class="stage-hero container">
         <div class="stage-copy">
           <p class="eyebrow">Manuel Valenzuela · Portafolio interactivo</p>
